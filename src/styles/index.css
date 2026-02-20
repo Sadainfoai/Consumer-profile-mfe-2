@@ -1,0 +1,16 @@
+/**
+ * Styles Entry Point
+ * 
+ * This file imports all style files in the correct order:
+ * 1. Design tokens (CSS variables)
+ * 2. Global styles (reset, base styles)
+ * 
+ * Usage in App.tsx:
+ * import '@/styles/index.css';
+ */
+
+/* Design Tokens - CSS Variables */
+@import './tokens.css';
+
+/* Global Styles */
+@import './globals.css';

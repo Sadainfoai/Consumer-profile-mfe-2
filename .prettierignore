@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.nyc_output/
+.turbo/
+.cache/
+.vscode/
+.idea/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock

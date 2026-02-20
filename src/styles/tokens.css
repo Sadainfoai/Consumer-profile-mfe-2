@@ -1,0 +1,384 @@
+/* ========================================
+   Design Tokens CSS Variables
+   Generated from: specs/002-enhanced-ui-design/design-tokens.md
+   ======================================== */
+
+:root {
+  /* ========================================
+     Color Palette
+     ======================================== */
+
+  /* Primary Colors */
+  --color-primary: #0066cc;
+  --color-primary-dark: #0052a3;
+  --color-primary-light: #e6f0ff;
+  --color-primary-lighter: #f2f8ff;
+
+  /* Semantic Colors - Success */
+  --color-success: #12a150;
+  --color-success-dark: #0f7e3b;
+  --color-success-light: #e6f7ed;
+  --color-success-lighter: #f2fcf7;
+
+  /* Semantic Colors - Error */
+  --color-error: #d32f2f;
+  --color-error-dark: #a02020;
+  --color-error-light: #ffebee;
+  --color-error-lighter: #ffefef;
+
+  /* Semantic Colors - Warning */
+  --color-warning: #f57c00;
+  --color-warning-dark: #c66400;
+  --color-warning-light: #fff3e0;
+  --color-warning-lighter: #fffbf8;
+
+  /* Semantic Colors - Info */
+  --color-info: #1976d2;
+  --color-info-dark: #1158a8;
+  --color-info-light: #e3f2fd;
+  --color-info-lighter: #f0f6ff;
+
+  /* Text Colors */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-disabled: #cccccc;
+  --color-text-inverse: #ffffff;
+
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-tertiary: #f0f1f3;
+  --color-bg-inverse: #1a1a1a;
+  --color-bg-overlay: rgba(26, 26, 26, 0.5);
+
+  /* Border Colors */
+  --color-border-primary: #e0e0e0;
+  --color-border-secondary: #f0f0f0;
+  --color-border-focus: var(--color-primary);
+  --color-border-error: var(--color-error);
+
+  /* ========================================
+     Typography
+     ======================================== */
+
+  /* Font Family - System Font Stack */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  --font-family-mono: 'Courier New', Courier, monospace;
+
+  /* Font Sizes */
+  --font-size-h1: 2rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.5rem;
+  --font-size-h4: 1.25rem;
+  --font-size-h5: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-label: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line Heights */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ========================================
+     Spacing Scale (4px base unit)
+     ======================================== */
+
+  --spacing-xs: 0.25rem;      /* 4px */
+  --spacing-sm: 0.5rem;       /* 8px */
+  --spacing-md: 1rem;         /* 16px */
+  --spacing-lg: 1.5rem;       /* 24px */
+  --spacing-xl: 2rem;         /* 32px */
+  --spacing-xxl: 2.5rem;      /* 40px */
+  --spacing-xxxl: 3rem;       /* 48px */
+  --spacing-xxxxl: 4rem;      /* 64px */
+
+  /* ========================================
+     Shadows (Elevation Levels)
+     ======================================== */
+
+  /* Elevation 0 - No shadow */
+  --shadow-none: none;
+
+  /* Elevation 1 - Subtle */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+  /* Elevation 2 - Card default */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  /* Elevation 3 - Elevated */
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  /* Elevation 4 - Floating */
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  /* Elevation 5 - Modal/Dialog */
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.2);
+
+  /* ========================================
+     Border Radius
+     ======================================== */
+
+  --radius-none: 0;
+  --radius-xs: 0.125rem;      /* 2px */
+  --radius-sm: 0.25rem;       /* 4px */
+  --radius-md: 0.5rem;        /* 8px */
+  --radius-lg: 0.75rem;       /* 12px */
+  --radius-xl: 1rem;          /* 16px */
+  --radius-full: 50%;
+
+  /* ========================================
+     Transitions & Animations
+     ======================================== */
+
+  /* Timing */
+  --transition-fast: 150ms;
+  --transition-normal: 300ms;
+  --transition-slow: 500ms;
+
+  /* Easing */
+  --easing-linear: linear;
+  --easing-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --easing-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Common Transitions */
+  --transition-color: color var(--transition-fast) var(--easing-ease-in-out);
+  --transition-background: background-color var(--transition-fast) var(--easing-ease-in-out);
+  --transition-border: border-color var(--transition-fast) var(--easing-ease-in-out);
+  --transition-shadow: box-shadow var(--transition-fast) var(--easing-ease-in-out);
+  --transition-transform: transform var(--transition-normal) var(--easing-ease-in-out);
+  --transition-all: all var(--transition-normal) var(--easing-ease-in-out);
+
+  /* ========================================
+     Z-Index Scale
+     ======================================== */
+
+  --z-index-base: 0;
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal-backdrop: 400;
+  --z-index-modal: 500;
+  --z-index-popover: 600;
+  --z-index-tooltip: 700;
+
+  /* ========================================
+     Responsive Breakpoints
+     ======================================== */
+
+  /* Mobile First Design */
+  --breakpoint-mobile: 375px;      /* Small phones */
+  --breakpoint-tablet-sm: 640px;   /* Large phones / small tablets */
+  --breakpoint-tablet-lg: 1024px;  /* Tablets */
+  --breakpoint-laptop: 1920px;     /* Laptops */
+  --breakpoint-desktop: 2560px;    /* Large desktops */
+
+  /* Container Widths */
+  --container-mobile: 100%;
+  --container-tablet-sm: 95%;
+  --container-tablet-lg: 90%;
+  --container-laptop: 1200px;
+  --container-desktop: 1400px;
+
+  /* ========================================
+     Component-Specific Tokens
+     ======================================== */
+
+  /* Buttons */
+  --button-height-sm: 32px;
+  --button-height-md: 40px;
+  --button-height-lg: 48px;
+  --button-height-touch: 44px;
+  --button-padding-x: var(--spacing-md);
+  --button-padding-y: var(--spacing-sm);
+  --button-font-weight: var(--font-weight-medium);
+  --button-border-radius: var(--radius-md);
+  --button-transition: var(--transition-all);
+
+  /* Cards */
+  --card-background: var(--color-bg-primary);
+  --card-border: 1px solid var(--color-border-secondary);
+  --card-border-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+  --card-padding: var(--spacing-lg);
+  --card-transition: var(--transition-shadow);
+
+  /* Form Inputs */
+  --input-height: var(--button-height-touch);
+  --input-height-md: 40px;
+  --input-padding-x: var(--spacing-md);
+  --input-padding-y: var(--spacing-sm);
+  --input-background: var(--color-bg-primary);
+  --input-border: 1px solid var(--color-border-primary);
+  --input-border-radius: var(--radius-md);
+  --input-border-focus: 2px solid var(--color-border-focus);
+  --input-text-color: var(--color-text-primary);
+  --input-placeholder-color: var(--color-text-tertiary);
+  --input-disabled-background: var(--color-bg-tertiary);
+  --input-disabled-text-color: var(--color-text-disabled);
+  --input-transition: var(--transition-all);
+
+  /* Labels */
+  --label-font-size: var(--font-size-label);
+  --label-font-weight: var(--font-weight-medium);
+  --label-color: var(--color-text-primary);
+  --label-margin-bottom: var(--spacing-sm);
+
+  /* Links */
+  --link-color: var(--color-primary);
+  --link-color-hover: var(--color-primary-dark);
+  --link-color-visited: #6b21a8;
+  --link-color-active: var(--color-primary-dark);
+  --link-text-decoration: underline;
+  --link-text-decoration-hover: underline;
+
+  /* Focus Indicator */
+  --focus-outline: 2px solid var(--color-primary);
+  --focus-outline-offset: 2px;
+
+  /* Sections */
+  --section-background: var(--color-bg-secondary);
+  --section-border-radius: var(--radius-lg);
+  --section-padding: var(--spacing-lg);
+  --section-margin-bottom: var(--spacing-xl);
+
+  /* Section Title */
+  --section-title-font-size: var(--font-size-h3);
+  --section-title-font-weight: var(--font-weight-bold);
+  --section-title-color: var(--color-text-primary);
+  --section-title-margin-bottom: var(--spacing-md);
+
+  /* ========================================
+     Accessibility
+     ======================================== */
+
+  /* Minimum touch target size: 44x44px */
+  --touch-target-min: 44px;
+
+  /* Color contrast ratios */
+  --contrast-text-on-light: var(--color-text-primary);
+  --contrast-text-on-primary: var(--color-text-inverse);
+  --contrast-text-on-dark: var(--color-text-inverse);
+
+  /* Focus visibility */
+  --focus-visible-outline: 2px solid var(--color-primary);
+  --focus-visible-offset: 2px;
+}
+
+/* ========================================
+   Responsive Typography (Mobile First)
+   ======================================== */
+
+/* Mobile (375px) - Default in :root */
+
+/* Tablet Small (640px) */
+@media (min-width: 640px) {
+  :root {
+    --font-size-h1: 2.25rem;
+    --font-size-h2: 2rem;
+    --font-size-h3: 1.75rem;
+    --font-size-h4: 1.5rem;
+    --font-size-h5: 1.25rem;
+    --font-size-body: 1.0625rem;
+    --font-size-label: 0.9375rem;
+  }
+}
+
+/* Tablet Large (1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-h1: 2.5rem;
+    --font-size-h2: 2.25rem;
+    --font-size-h3: 2rem;
+    --font-size-h4: 1.75rem;
+    --font-size-h5: 1.5rem;
+    --font-size-body: 1.125rem;
+    --font-size-label: 1rem;
+  }
+}
+
+/* Laptop (1920px) */
+@media (min-width: 1920px) {
+  :root {
+    --font-size-h1: 3rem;
+    --font-size-h2: 2.5rem;
+    --font-size-h3: 2.25rem;
+    --font-size-h4: 2rem;
+    --font-size-h5: 1.75rem;
+    --font-size-body: 1.125rem;
+  }
+}
+
+/* Desktop (2560px) */
+@media (min-width: 2560px) {
+  :root {
+    --font-size-h1: 3.5rem;
+    --font-size-h2: 3rem;
+    --font-size-h3: 2.5rem;
+    --font-size-h4: 2.25rem;
+    --font-size-h5: 2rem;
+  }
+}
+
+/* ========================================
+   Reduced Motion Preferences
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0s;
+    --transition-normal: 0s;
+    --transition-slow: 0s;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   High Contrast Mode Support
+   ======================================== */
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border-primary: #000000;
+    --color-text-tertiary: #333333;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ========================================
+   Dark Mode Preparation (Future)
+   ======================================== */
+
+/* Uncomment when implementing dark mode */
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: #1a1a1a;
+    --color-bg-secondary: #2d2d2d;
+    --color-bg-tertiary: #3d3d3d;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #e0e0e0;
+    --color-text-tertiary: #b3b3b3;
+    --color-border-primary: #404040;
+    --color-border-secondary: #2d2d2d;
+  }
+}
+*/

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+.nyc_output/
+.turbo/
+.cache/
+.vscode/
+.idea/

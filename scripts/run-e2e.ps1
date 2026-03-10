@@ -16,8 +16,8 @@ $owners = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction Silen
   Select-Object -ExpandProperty OwningProcess -Unique
 
 if ($owners) {
-  foreach ($pid in $owners) {
-    try { Stop-Process -Id $pid -Force -ErrorAction Stop } catch {}
+  foreach ($ownerPid in $owners) {
+    try { Stop-Process -Id $ownerPid -Force -ErrorAction Stop } catch {}
   }
   Start-Sleep -Milliseconds 500
 }
@@ -67,8 +67,8 @@ try {
   $owners = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
     Select-Object -ExpandProperty OwningProcess -Unique
   if ($owners) {
-    foreach ($pid in $owners) {
-      try { Stop-Process -Id $pid -Force -ErrorAction Stop } catch {}
+    foreach ($ownerPid in $owners) {
+      try { Stop-Process -Id $ownerPid -Force -ErrorAction Stop } catch {}
     }
   }
 }

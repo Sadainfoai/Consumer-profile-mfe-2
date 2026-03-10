@@ -3,15 +3,12 @@
  * Encapsulates profile data fetching and state management
  */
 
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useAtom } from 'jotai';
 import {
   profileAtom,
   isLoadingAtom,
   errorAtom,
-  resetProfileAtom,
-  setErrorAtom,
-  setLoadingAtom,
 } from '@/store/profile.store';
 import { fetchProfile } from '@/services/mock-profile.service';
 import { logger } from '@/env';
@@ -26,8 +23,11 @@ export const useProfile = (shouldFetch: boolean = true) => {
   const [isLoading, setIsLoading] = useAtom(isLoadingAtom);
   const [error, setError] = useAtom(errorAtom);
 
+  const suppressAutoFetchRef = useRef(false);
+
   const refetch = useCallback(async (): Promise<void> => {
     logger.debug('Refetching profile...');
+    suppressAutoFetchRef.current = false;
     setIsLoading(true);
     setError(null);
 
@@ -53,12 +53,18 @@ export const useProfile = (shouldFetch: boolean = true) => {
 
   const reset = async (): Promise<void> => {
     logger.debug('Resetting profile state');
+    // Avoid immediately re-triggering the mount auto-fetch after clearing profile.
+    suppressAutoFetchRef.current = true;
     setIsLoading(false);
     setProfile(null);
     setError(null);
   };
 
   useEffect(() => {
+    if (suppressAutoFetchRef.current) {
+      return;
+    }
+
     if (shouldFetch && !profile && !isLoading) {
       logger.debug('useProfile: Triggering initial fetch on mount');
       refetch();
